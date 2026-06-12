@@ -816,7 +816,8 @@ def render_results_html(payload: dict) -> None:
   <a href="#step2sub" id="tab-step2" class="navtab">Step 2a &middot; Subtopic Discovery</a>
   <a href="#lookup" id="tab-lookup" class="navtab">Article lookup &rarr;</a>''',
         '''  <a href="#step1val" id="tab-step1" class="navtab">Step 1 &middot; Frame Validation</a>
-  <a href="#step2sum" id="tab-step2" class="navtab">Step 2a &middot; Subtopic Results</a>''')
+  <a href="#step2sum" id="tab-step2" class="navtab">Step 2a &middot; Subtopic Results</a>
+  <a href="#lookup" id="tab-lookup" class="navtab">Article lookup &rarr;</a>''')
     # make the Step 2a results summary the initial view (no flash of the Step 0 dashboard)
     body = body.replace('<div id="view-dashboard" class="view active">', '<div id="view-dashboard" class="view">')
     body = body.replace('<div id="view-step2sum" class="view">', '<div id="view-step2sum" class="view active">')
@@ -2598,9 +2599,10 @@ function v1SubActive(h){
 function route(){
   const h=location.hash;
   if(window.__RESULTS_ONLY){
-    // collaborator results page: only Step 1 + Step 2a results/validation are reachable;
-    // default landing is the Step 2a results summary
-    if(['#step1val','#step2sum','#step2val'].indexOf(h)<0){ showView('step2sum'); return; }
+    // collaborator results page: Step 1, Step 2a results/validation, and Article lookup are
+    // reachable; default landing is the Step 2a results summary
+    if(['#step1val','#step2sum','#step2val','#lookup'].indexOf(h)<0 && h.indexOf('#lookup=')!==0){
+      showView('step2sum'); return; }
   }
   if(h==='#articles'){ showView('articles'); v1SubActive('#articles'); }
   else if(h==='#step1val'){ showView('step1val'); }
